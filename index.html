@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeNet Fiber ISP v25 Netlify Ready — Enterprise Broadband Portal</title>
+  <style>
+    :root {
+      --bg: #04070f;
+      --bg-glow: radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.14), transparent 36%),
+                 radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.12), transparent 38%),
+                 radial-gradient(circle at 50% 95%, rgba(99, 102, 241, 0.12), transparent 45%);
+      --card: rgba(13, 20, 38, 0.84);
+      --card-solid: #0d1426;
+      --card-elev: #15203b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --indigo: #6366f1;
+      --cyan: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hi: rgba(59, 130, 246, 0.42);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .topbar {
+      background: rgba(7, 11, 22, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      padding: 12px 22px;
+    }
+    .topbar-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.15rem; color: #fff;
+      box-shadow: 0 6px 22px rgba(37, 99, 235, 0.45);
+    }
+    .brand-name { font-size: 1.24rem; font-weight: 800; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 0.7rem; color: #38bdf8; font-weight: 700; letter-spacing: 0.7px; }
+
+    .nav-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .sync-pill.demo { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: #10b981;
+      animation: pulseRing 1.1s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .nav-btn {
+      background: rgba(30, 41, 59, 0.75); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.88rem; transition: 0.2s;
+    }
+    .nav-btn:hover { color: #fff; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff; border-color: transparent;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+    }
+
+    /* NOTICE TICKER */
+    .notice-bar {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.14), rgba(6, 182, 212, 0.12));
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 8px 20px; font-size: 0.82rem; color: #bae6fd; text-align: center;
+    }
+
+    .wrap { max-width: 1300px; margin: 0 auto; padding: 24px 20px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--card); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; margin-bottom: 20px;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ISP LANDING HERO */
+    .isp-hero {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; margin-top: 6px;
+    }
+    @media (max-width: 880px) { .isp-hero { grid-template-columns: 1fr; } }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.35);
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 14px;
+    }
+    .isp-title { font-size: 2.3rem; font-weight: 800; line-height: 1.22; margin-bottom: 14px; }
+    .isp-title span {
+      background: linear-gradient(90deg, #60a5fa, #22d3ee, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .isp-desc { color: var(--muted); font-size: 0.98rem; line-height: 1.65; margin-bottom: 20px; }
+    .isp-perks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .perk-card {
+      background: rgba(13, 20, 38, 0.88); border: 1px solid var(--border); padding: 14px; border-radius: 12px;
+    }
+    .perk-card strong { display: block; font-size: 0.9rem; margin-bottom: 3px; color: #f8fafc; }
+    .perk-card span { font-size: 0.8rem; color: var(--muted); }
+
+    /* INPUTS & BUTTONS */
+    .seg-bar {
+      display: flex; background: #060a13; padding: 4px; border-radius: 11px;
+      border: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .seg-btn {
+      flex: 1; padding: 9px; border: none; background: transparent; color: var(--muted);
+      font-weight: 700; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 0.9rem;
+    }
+    .seg-btn.active { background: var(--primary); color: #fff; }
+    .fg { margin-bottom: 13px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="url"], input[type="number"], textarea {
+      width: 100%; padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: #060a13; color: var(--text); font-size: 0.92rem; outline: none; transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16); }
+    select.pro-select {
+      padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: #060a13; color: var(--text); font-size: 0.85rem; cursor: pointer;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff; border: none; padding: 10px 16px; border-radius: 10px;
+      font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.18s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-success { background: linear-gradient(135deg, #059669, #10b981); }
+    .btn-warning { background: linear-gradient(135deg, #d97706, #f59e0b); color: #0f172a; }
+    .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .btn-indigo { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+    .btn-ghost { background: rgba(30, 41, 59, 0.9); border: 1px solid var(--border); color: #e2e8f0; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 0.75rem; border-radius: 6px; }
+
+    /* CLIENT BANNER */
+    .client-banner {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.62), rgba(13, 20, 38, 0.95));
+      border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 16px; padding: 22px; margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .meta-line { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 0.86rem; color: #cbd5e1; }
+
+    /* GRIDS & KPIs */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .kpi-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 6px; }
+
+    /* USAGE METER BOX */
+    .usage-box {
+      background: rgba(6, 10, 19, 0.9);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .usage-total {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #22d3ee;
+    }
+    .usage-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* PRO ISP PLAN CARDS */
+    .plan-card {
+      background: rgba(7, 11, 22, 0.9); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; cursor: pointer; transition: 0.2s; position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .plan-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .plan-card.selected {
+      border: 2px solid #3b82f6;
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.15), rgba(7, 11, 22, 0.96));
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.24);
+    }
+    .plan-card.featured-plan { border-color: rgba(6, 182, 212, 0.5); }
+    .popular-tag {
+      position: absolute; top: 14px; right: 14px;
+      font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #06b6d4); color: #fff;
+    }
+    .speed-badge {
+      display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: rgba(6, 182, 212, 0.15); color: #67e8f9; margin-bottom: 8px;
+    }
+    .plan-price { font-size: 1.9rem; font-weight: 900; margin: 8px 0; }
+    .plan-price span { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .plan-bullets { list-style: none; color: #cbd5e1; font-size: 0.84rem; line-height: 1.75; margin-top: 8px; }
+
+    /* KEY & DEVICE BOXES */
+    .key-box {
+      background: #04070f; border: 1px dashed #10b981; border-radius: 12px; padding: 14px;
+      font-family: monospace; color: #34d399; word-break: break-all; font-size: 0.9rem; margin: 12px 0;
+    }
+    .lock-box {
+      background: rgba(245, 158, 11, 0.09); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px; padding: 14px; color: #fcd34d; font-size: 0.88rem; margin: 12px 0; line-height: 1.55;
+    }
+    .empty-state {
+      background: #060a13; border: 1px dashed var(--border); border-radius: 12px;
+      padding: 16px; text-align: center; color: var(--muted); font-size: 0.88rem; margin: 12px 0;
+    }
+    .dev-row-card {
+      background: #060a13; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; margin-top: 10px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+
+    /* PILLS */
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+    }
+    .pill-conn { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-disc { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .pill-lock { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.35); }
+    .pill-wait { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .pill-data { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.35); }
+
+    /* SUB TABS & TABLES */
+    .sub-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sub-tab {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s;
+    }
+    .sub-tab.active { background: var(--primary); color: #fff; border-color: transparent; }
+    .sub-pane { display: none; }
+    .sub-pane.active { display: block; }
+
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 960px; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border); font-size: 0.85rem; vertical-align: middle; }
+    th { color: var(--muted); font-weight: 600; background: rgba(6, 10, 19, 0.65); }
+
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .login-box { max-width: 410px; margin: 36px auto; }
+
+    .info-callout {
+      background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; font-size: 0.84rem; color: #cbd5e1; line-height: 1.65;
+    }
+
+    /* MODALS */
+    .modal-mask {
+      position: fixed; inset: 0; background: rgba(3, 7, 18, 0.84); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 130;
+    }
+    .modal-mask.show { display: flex; }
+    .modal-card {
+      background: var(--card-solid); border: 1px solid var(--border-hi); border-radius: 16px;
+      max-width: 440px; width: 100%; padding: 24px; text-align: center;
+    }
+    .modal-card.left { text-align: left; }
+    .qr-box {
+      width: 145px; height: 145px; margin: 14px auto; background: #fff; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; color: #0f172a; font-weight: 800; font-size: 0.85rem;
+    }
+
+    /* TOAST */
+    #toastStack {
+      position: fixed; top: 74px; right: 20px; z-index: 200;
+      display: flex; flex-direction: column; gap: 8px; max-width: 350px;
+    }
+    .toast {
+      background: #1e293b; border-left: 4px solid #3b82f6; color: #f8fafc;
+      padding: 12px 15px; border-radius: 10px; font-size: 0.86rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); animation: toastIn 0.22s ease;
+    }
+    .toast.success { border-left-color: #10b981; }
+    .toast.error { border-left-color: #ef4444; }
+    .toast.warn { border-left-color: #f59e0b; }
+    @keyframes toastIn { from { transform: translateX(25px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    .log-feed { max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .log-row {
+      background: #060a13; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="toastStack"></div>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" id="navLogoBadge">HN</div>
+        <div>
+          <div class="brand-name" id="navBrandName">HomeNet Fiber ISP</div>
+          <div class="brand-sub" id="navTagline">ENTERPRISE REMOTE BROADBAND</div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span id="syncPill" class="sync-pill"><span class="pulse"></span>Live Sync: 1s</span>
+        <button class="nav-btn active" id="tabUserBtn" onclick="switchMain('user')">ইউজার পোর্টাল</button>
+        <button class="nav-btn" id="tabAdminBtn" onclick="switchMain('admin')">অ্যাডমিন প্যানেল</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="notice-bar" id="topNoticeBar" style="display: none;"></div>
+
+  <div class="wrap">
+    <!-- ==================== USER PORTAL ==================== -->
+    <section id="userView" class="view active">
+      <!-- AUTH LANDING -->
+      <div id="uAuthArea" class="isp-hero">
+        <div>
+          <div class="kicker">⚡ Next-Gen Private Home Broadband Network</div>
+          <h1 class="isp-title">দূর থেকেও কানেক্ট করুন <span id="heroBrandSpan">HomeNet Fiber</span> হাই-স্পিড ইন্টারনেটে</h1>
+          <p class="isp-desc">
+            আপনার পছন্দের প্ল্যান বেছে নিন—একটি Auth Key শুধুমাত্র ১টি ডিভাইসেই কাজ করবে এবং কানেক্ট হওয়ার ১ সেকেন্ডের মধ্যে ডিভাইস ও IP অটো-লক হয়ে যাবে। কোনো দ্বিতীয় ডিভাইসে ওই Key শেয়ার বা ব্যবহার করা যাবে না।
+          </p>
+          <div class="isp-perks">
+            <div class="perk-card">
+              <strong>🔒 Single-Device Key Lock</strong>
+              <span>এক Key দিয়ে দ্বিতীয় ডিভাইসে লগইন সম্পূর্ণ ব্লক</span>
+            </div>
+            <div class="perk-card">
+              <strong>⚡ 1-Second Live Sync</strong>
+              <span>Connected / Disconnected ও KB/MB/GB লাইভ আপডেট</span>
+            </div>
+            <div class="perk-card">
+              <strong>💳 ফ্লেক্সিবল কাস্টম প্ল্যান</strong>
+              <span>মিনিট, ঘণ্টা বা দিন অনুযায়ী সাশ্রয়ী প্যাক</span>
+            </div>
+            <div class="perk-card">
+              <strong>🌐 তাৎক্ষণিক IP চেক</strong>
+              <span>ড্যাশবোর্ড থেকেই নিজের হোম IP ভেরিফাই করুন</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 0;">
+          <div class="seg-bar">
+            <button class="seg-btn active" id="segLogin" onclick="switchAuth('login')">ক্লায়েন্ট লগইন</button>
+            <button class="seg-btn" id="segReg" onclick="switchAuth('register')">নতুন রেজিস্ট্রেশন</button>
+          </div>
+
+          <div id="formLogin">
+            <div class="fg">
+              <label>ইমেইল আইডি অথবা মোবাইল নম্বর</label>
+              <input type="text" id="loginIdent" placeholder="example@gmail.com বা 9876543210" />
+            </div>
+            <div class="fg">
+              <label>পাসওয়ার্ড</label>
+              <input type="password" id="loginPwd" placeholder="আপনার পাসওয়ার্ড" onkeydown="if(event.key==='Enter') userLogin()" />
+            </div>
+            <button class="btn" style="width: 100%;" onclick="userLogin()">লগইন করুন</button>
+          </div>
+
+          <div id="formReg" style="display: none;">
+            <div class="fg">
+              <label>সম্পূর্ণ নাম</label>
+              <input type="text" id="regName" placeholder="যেমন: Rahul Das" />
+            </div>
+            <div class="fg">
+              <label>ইমেইল আইডি</label>
+              <input type="email" id="regEmail" placeholder="rahul@gmail.com" />
+            </div>
+            <div class="fg">
+              <label>মোবাইল নম্বর</label>
+              <input type="tel" id="regPhone" placeholder="9876543210" />
+            </div>
+            <div class="fg">
+              <label>পাসওয়ার্ড তৈরি করুন</label>
+              <input type="password" id="regPwd" placeholder="কমপক্ষে ৪ অক্ষর" />
+            </div>
+            <button class="btn btn-success" style="width: 100%;" onclick="userRegister()">অ্যাকাউন্ট তৈরি করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGGED IN CLIENT DASHBOARD -->
+      <div id="uDashArea" style="display: none;">
+        <div class="client-banner">
+          <div>
+            <div class="row">
+              <span class="pill pill-lock" id="uPlanChip">প্ল্যান: নেই</span>
+              <span class="pill pill-conn" id="uTimerChip" style="display:none;">⏱️ সময় বাকি: -</span>
+              <span class="pill pill-data" id="uLiveUsageChip">📊 ব্যবহৃত ডাটা: 0 KB</span>
+            </div>
+            <h2 style="margin-top: 8px; font-size: 1.55rem;" id="uNameTitle">স্বাগতম</h2>
+            <div class="meta-line">
+              <span>📧 <strong id="uEmailText">-</strong></span>
+              <span>📱 <strong id="uPhoneText">-</strong></span>
+              <span>🆔 <strong id="uIdText">-</strong></span>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn-sm btn-ghost" onclick="verifyMyIP()">🌐 আমার IP চেক করুন</button>
+            <button class="btn btn-sm btn-danger" onclick="userLogout()">লগআউট</button>
+          </div>
+        </div>
+
+        <div class="sub-bar" style="margin-bottom: 18px;">
+          <button class="sub-tab active" onclick="switchUserPane('dash', this)">📊 ড্যাশবোর্ড ও Key</button>
+          <button class="sub-tab" onclick="switchUserPane('plans', this)">⚡ প্ল্যান রিচার্জ</button>
+          <button class="sub-tab" onclick="switchUserPane('bills', this)">🧾 পেমেন্ট হিস্ট্রি</button>
+          <button class="sub-tab" onclick="switchUserPane('help', this)">📘 কানেকশন গাইড ও পাসওয়ার্ড</button>
+        </div>
+
+        <!-- USER PANE 1: OVERVIEW -->
+        <div id="upane-dash" class="sub-pane active">
+          <div class="grid-2">
+            <div class="card">
+              <div class="row-between">
+                <h3 style="font-size: 1.05rem;">🔑 Single-Device Auth Key</h3>
+                <span class="pill pill-lock">1 Device Only</span>
+              </div>
+              <div id="uKeyPanel"></div>
+              <p style="font-size: 0.8rem; color: var(--muted); margin-top: 8px;">
+                সিকিউরিটি লক: এই Key দিয়ে ১ম বার মোবাইলে লগইন হওয়ার সাথে সাথেই Key-টি বাতিল হয়ে ডিভাইস লক হয়ে যাবে—অন্য কোনো ফোনে আর কাজ করবে না।
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="row-between">
+                <h3 style="font-size: 1.05rem;">📱 লক করা ডিভাইস, লাইভ ডাটা (KB/MB/GB) ও স্ট্যাটাস</h3>
+                <span style="font-size: 0.75rem; color: #34d399;">● 1s Auto-Sync</span>
+              </div>
+              <div id="uDevicePanel"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- USER PANE 2: PLANS -->
+        <div id="upane-plans" class="sub-pane">
+          <div class="card">
+            <h3 style="font-size: 1.1rem; margin-bottom: 14px;">⚡ ইন্টারনেট প্ল্যান সিলেক্ট ও রিচার্জ করুন</h3>
+            <div class="grid-3" id="uPlansContainer"></div>
+            <button class="btn btn-success" onclick="openPayModal()">
+              UPI দিয়ে পেমেন্ট করুন (<span id="uSelPlanBtnText">প্ল্যান সিলেক্ট করুন</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- USER PANE 3: BILLING -->
+        <div id="upane-bills" class="sub-pane">
+          <div class="card">
+            <h3 style="font-size: 1.08rem; margin-bottom: 10px;">🧾 আপনার পেমেন্ট ও রিচার্জ হিস্ট্রি</h3>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>তারিখ ও সময়</th>
+                    <th>প্ল্যান</th>
+                    <th>টাকা</th>
+                    <th>UTR / রেফারেন্স</th>
+                    <th>বিবরণ</th>
+                  </tr>
+                </thead>
+                <tbody id="uBillsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- USER PANE 4: GUIDE & PASSWORD -->
+        <div id="upane-help" class="sub-pane">
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size: 1.05rem; margin-bottom: 12px;">📘 মোবাইলে কানেক্ট করার ধাপ</h3>
+              <ol style="padding-left: 18px; color: #cbd5e1; font-size: 0.88rem; line-height: 1.9;">
+                <li>ফোনের Wi-Fi বন্ধ করে <strong>Mobile Data (4G/5G)</strong> চালু করুন।</li>
+                <li>Play Store বা App Store থেকে <strong>Tailscale</strong> অ্যাপ ওপেন করুন।</li>
+                <li>উপরের ডানদিকের ৩ ডট (<code>...</code>) → <strong>Log in with auth key</strong> সিলেক্ট করুন।</li>
+                <li>আপনার Auth Key পেস্ট করে কানেক্ট করুন এবং <strong>Exit Node</strong> অন করুন।</li>
+              </ol>
+              <div style="margin-top: 14px; font-size: 0.85rem; color: #67e8f9;">
+                📞 সাপোর্ট হেল্পলাইন: <strong id="uSupportPhoneText">+91 98765 43210</strong>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size: 1.05rem; margin-bottom: 14px;">🔐 পাসওয়ার্ড পরিবর্তন করুন</h3>
+              <div class="fg">
+                <label>বর্তমান পাসওয়ার্ড</label>
+                <input type="password" id="uOldPwd" placeholder="বর্তমান পাসওয়ার্ড" />
+              </div>
+              <div class="fg">
+                <label>নতুন পাসওয়ার্ড</label>
+                <input type="password" id="uNewPwd" placeholder="নতুন পাসওয়ার্ড" />
+              </div>
+              <button class="btn btn-success" onclick="userChangePwd()">পাসওয়ার্ড সেভ করুন</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN PANEL ==================== -->
+    <section id="adminView" class="view">
+      <!-- ADMIN LOGIN -->
+      <div id="aAuthArea" class="card login-box">
+        <h2 style="margin-bottom: 6px; font-size: 1.3rem;">🔐 অ্যাডমিন কন্ট্রোল লগইন</h2>
+        <p style="color: var(--muted); font-size: 0.84rem; margin-bottom: 16px;">ডিফল্ট আইডি: <code>admin</code> | পাসওয়ার্ড: <code>12345</code></p>
+        <div class="fg">
+          <label>Admin ID</label>
+          <input type="text" id="aIdInput" placeholder="admin" />
+        </div>
+        <div class="fg">
+          <label>Password</label>
+          <input type="password" id="aPwdInput" placeholder="•••••" onkeydown="if(event.key==='Enter') adminLogin()" />
+        </div>
+        <button class="btn" style="width: 100%;" onclick="adminLogin()">অ্যাডমিন লগইন</button>
+      </div>
+
+      <!-- ADMIN DASHBOARD -->
+      <div id="aDashArea" style="display: none;">
+        <div class="row-between" style="margin-bottom: 18px;">
+          <div class="sub-bar">
+            <button class="sub-tab active" onclick="switchAdminPane('devices', this)">🖥️ লাইভ ডিভাইস (1s)</button>
+            <button class="sub-tab" onclick="switchAdminPane('users', this)">👥 রেজিস্টার্ড ইউজার</button>
+            <button class="sub-tab" onclick="switchAdminPane('plans', this)">💳 কাস্টম প্ল্যান বিল্ডার</button>
+            <button class="sub-tab" onclick="switchAdminPane('logs', this)">📜 লাইভ লগ</button>
+            <button class="sub-tab" onclick="switchAdminPane('settings', this)">⚙️ ব্র্যান্ড ও সেটিংস</button>
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="adminLogout()">লগআউট</button>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-lbl">মোট রেজিস্টার্ড ইউজার</div>
+            <div class="kpi-val" id="kpiTotalUsers">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">🟢 এখন Connected</div>
+            <div class="kpi-val" style="color: #34d399;" id="kpiOnline">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">🔴 এখন Disconnected</div>
+            <div class="kpi-val" style="color: #fca5a5;" id="kpiOffline">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">🔒 লক করা ডিভাইস</div>
+            <div class="kpi-val" style="color: #a5b4fc;" id="kpiLockedDevs">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">📊 মোট লাইভ ডাটা ব্যবহার</div>
+            <div class="kpi-val" style="color: #22d3ee;" id="kpiTotalData">0 KB</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">মোট আয়</div>
+            <div class="kpi-val" style="color: #38bdf8;" id="kpiTotalRev">₹0</div>
+          </div>
+        </div>
+
+        <!-- ADMIN PANE 1: DEVICES -->
+        <div id="apane-devices" class="sub-pane active">
+          <div class="card">
+            <div class="row-between" style="margin-bottom: 12px;">
+              <div>
+                <h3 style="font-size: 1.08rem;">লাইভ ডিভাইস কন্ট্রোল, ডাটা ইউসেজ (KB/MB/GB) ও সিঙ্গেল-ডিভাইস লক</h3>
+                <p style="font-size: 0.8rem; color: var(--muted); margin-top: 3px;">
+                  সার্ভারে কানেক্টেড Tailscale API Key: <strong style="color:#34d399;font-family:monospace;" id="devTabApiKeyText">লোড হচ্ছে...</strong> • Tailnet: <strong style="color:#38bdf8;" id="devTabTailnetText">-</strong>
+                </p>
+              </div>
+              <div class="row">
+                <button class="btn btn-sm btn-ghost" onclick="forceAdminSyncNow()">🔄 এখনই Sync করুন</button>
+                <input type="text" id="searchDev" placeholder="ডিভাইস, IP বা ইউজার..." style="width: 220px; padding: 7px 11px;" oninput="renderAdminDevices()" />
+              </div>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ডিভাইস ও IP</th>
+                    <th>লাইভ কানেকশন</th>
+                    <th>লাইভ ডাটা (KB/MB/GB)</th>
+                    <th>Locked / Assigned User</th>
+                    <th>প্ল্যান মেয়াদ</th>
+                    <th>ডিভাইস কন্ট্রোল অপশন</th>
+                    <th>অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody id="aDevBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN PANE 2: REGISTERED USERS -->
+        <div id="apane-users" class="sub-pane">
+          <div class="card">
+            <div class="info-callout">
+              <strong>📘 ইউজার কন্ট্রোল গাইড:</strong><br/>
+              • <strong>🎁 Key দিন:</strong> কোনো ইউজারকে নিজের ইচ্ছামতো প্ল্যান ও Single-Device Auth Key দিতে চাইলে <strong>Key দিন</strong> বাটনে ক্লিক করে প্ল্যান বেছে নিন।<br/>
+              • <strong>🔓 লক খুলুন:</strong> ইউজার পুরনো ফোন বদলে নতুন ফোনে কানেক্ট করতে চাইলে <strong>লক খুলুন</strong> বাটনে ক্লিক করুন।
+            </div>
+
+            <div class="row-between" style="margin-bottom: 12px;">
+              <h3 style="font-size: 1.08rem;">রেজিস্টার্ড ইউজারদের তালিকা</h3>
+              <input type="text" id="searchUsr" placeholder="নাম, ইমেইল বা মোবাইল..." style="width: 220px; padding: 7px 11px;" oninput="renderAdminUsers()" />
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>নাম ও আইডি</th>
+                    <th>ইমেইল ও মোবাইল</th>
+                    <th>লক করা ডিভাইস ও IP</th>
+                    <th>লাইভ স্ট্যাটাস</th>
+                    <th>ব্যবহৃত ডাটা (KB/MB/GB)</th>
+                    <th>প্ল্যান ও মেয়াদ</th>
+                    <th>অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody id="aUsrBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN PANE 3: CUSTOM PLAN BUILDER -->
+        <div id="apane-plans" class="sub-pane">
+          <div class="grid-2">
+            <!-- CREATE / EDIT PLAN FORM -->
+            <div class="card">
+              <div class="row-between" style="margin-bottom: 14px;">
+                <h3 style="font-size: 1.08rem;" id="planFormTitle">➕ নতুন কাস্টম প্ল্যান তৈরি করুন</h3>
+                <button class="btn btn-xs btn-ghost" onclick="resetPlanForm()">নতুন ফর্ম</button>
+              </div>
+              <input type="hidden" id="editPlanId" value="" />
+              <div class="fg">
+                <label>প্ল্যানের নাম (যেমন: Super 3-Day Combo / Night Pack)</label>
+                <input type="text" id="planNameInput" placeholder="যেমন: Super 3-Day Combo" />
+              </div>
+              <div class="grid-2" style="gap: 10px; margin-bottom: 0;">
+                <div class="fg">
+                  <label>দাম (₹ INR)</label>
+                  <input type="number" id="planPriceInput" placeholder="79" min="0" />
+                </div>
+                <div class="fg">
+                  <label>স্পিড ব্যাজ (যেমন: 200 Mbps)</label>
+                  <input type="text" id="planSpeedInput" placeholder="200 Mbps" />
+                </div>
+              </div>
+              <div class="grid-2" style="gap: 10px; margin-bottom: 0;">
+                <div class="fg">
+                  <label>ডাটা টাইপ (GB লিমিট বা Unlimited)</label>
+                  <select id="planLimitTypeInput" class="pro-select" style="width: 100%; padding: 10px;" onchange="togglePlanGbInput()">
+                    <option value="gb">GB Limit (নির্দিষ্ট GB)</option>
+                    <option value="unlimited">Unlimited GB (আনলিমিটেড)</option>
+                  </select>
+                </div>
+                <div class="fg" id="planGbFieldWrap">
+                  <label>ডাটা লিমিট (GB)</label>
+                  <input type="number" id="planGbInput" placeholder="10" min="0.1" step="0.1" />
+                </div>
+              </div>
+              <div class="grid-2" style="gap: 10px; margin-bottom: 0;">
+                <div class="fg">
+                  <label>মেয়াদের সংখ্যা</label>
+                  <input type="number" id="planDurValInput" placeholder="3" min="1" />
+                </div>
+                <div class="fg">
+                  <label>মেয়াদের একক</label>
+                  <select id="planDurUnitInput" class="pro-select" style="width: 100%; padding: 10px;">
+                    <option value="days">দিন (Days)</option>
+                    <option value="hours">ঘণ্টা (Hours)</option>
+                    <option value="minutes">মিনিট (Minutes)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fg">
+                <label>প্ল্যানের সুবিধাগুলো (প্রতি লাইনে একটি করে লিখুন)</label>
+                <textarea id="planFeaturesInput" rows="3" placeholder="Home Exit Node অ্যাক্সেস&#10;১টি ডিভাইসে অটো-লক&#10;তাৎক্ষণিক Single-Device Key"></textarea>
+              </div>
+              <div class="fg">
+                <label class="row" style="cursor: pointer; color: var(--text);">
+                  <input type="checkbox" id="planFeaturedInput" style="width: auto;" />
+                  <span>এই প্ল্যানটিকে "POPULAR / RECOMMENDED" হিসেবে হাইলাইট করুন</span>
+                </label>
+              </div>
+              <button class="btn btn-success" style="width: 100%;" id="savePlanBtn" onclick="submitPlanForm()">প্ল্যান Save করুন</button>
+            </div>
+
+            <!-- EXISTING PLANS PREVIEW & MANAGE -->
+            <div class="card">
+              <h3 style="font-size: 1.08rem; margin-bottom: 12px;">📋 বর্তমান সক্রিয় প্ল্যানসমূহ (Edit / Delete)</h3>
+              <div id="aPlansListBox"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN PANE 4: LOGS -->
+        <div id="apane-logs" class="sub-pane">
+          <div class="card">
+            <div class="row-between" style="margin-bottom: 12px;">
+              <h3 style="font-size: 1.08rem;">📜 রিয়েল-টাইম সিস্টেম ও কানেকশন লগ</h3>
+              <button class="btn btn-sm btn-danger" onclick="clearLogs()">লগ মুছুন</button>
+            </div>
+            <div id="aLogsBox" class="log-feed"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN PANE 5: BRANDING & SETTINGS -->
+        <div id="apane-settings" class="sub-pane">
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size: 1.06rem; margin-bottom: 14px;">🏢 ISP ব্র্যান্ডিং, নোটিশ ও UPI সেটিংস</h3>
+              <div class="fg">
+                <label>আপনার ISP / নেটওয়ার্কের নাম</label>
+                <input type="text" id="cfgBrandName" placeholder="HomeNet Fiber ISP" />
+              </div>
+              <div class="fg">
+                <label>ট্যাগলাইন</label>
+                <input type="text" id="cfgTagline" placeholder="ENTERPRISE REMOTE BROADBAND" />
+              </div>
+              <div class="grid-2" style="gap: 10px; margin-bottom: 0;">
+                <div class="fg">
+                  <label>আপনার UPI ID</label>
+                  <input type="text" id="cfgUpiId" placeholder="homenet@upi" />
+                </div>
+                <div class="fg">
+                  <label>সাপোর্ট ফোন / WhatsApp নম্বর</label>
+                  <input type="text" id="cfgSupportPhone" placeholder="+91 98765 43210" />
+                </div>
+              </div>
+              <div class="fg">
+                <label>টপ নোটিশ ব্যানার (খালি রাখলে দেখাবে না)</label>
+                <input type="text" id="cfgNoticeBanner" placeholder="বিশেষ ঘোষণা বা অফার..." />
+              </div>
+              <button class="btn btn-success" onclick="saveSettings()">সব সেটিংস Save করুন</button>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size: 1.06rem; margin-bottom: 14px;">🔑 অ্যাডমিন পাসওয়ার্ড ও সার্ভার URL</h3>
+              <div class="fg">
+                <label>বর্তমান পাসওয়ার্ড</label>
+                <input type="password" id="aOldPwd" placeholder="বর্তমান পাসওয়ার্ড" />
+              </div>
+              <div class="grid-2" style="gap: 10px; margin-bottom: 0;">
+                <div class="fg">
+                  <label>নতুন পাসওয়ার্ড</label>
+                  <input type="password" id="aNewPwd" placeholder="নতুন পাসওয়ার্ড" />
+                </div>
+                <div class="fg">
+                  <label>আবার লিখুন</label>
+                  <input type="password" id="aConfPwd" placeholder="আবার লিখুন" />
+                </div>
+              </div>
+              <button class="btn btn-indigo" style="margin-bottom: 18px;" onclick="adminChangePwd()">পাসওয়ার্ড আপডেট করুন</button>
+
+              <div style="border-top: 1px solid var(--border); padding-top: 16px; margin-bottom: 16px;">
+                <div class="row-between" style="margin-bottom: 10px;">
+                  <h4 style="font-size: 0.98rem; color: #38bdf8;">🌐 Tailscale API Key ও Tailnet পরিবর্তন</h4>
+                  <span class="pill pill-data" id="tsKeyStatusPill">লোড হচ্ছে...</span>
+                </div>
+                <div class="info-callout" style="margin-bottom:10px;padding:10px 12px;">
+                  <div>বর্তমান সক্রিয় API Key: <strong style="color:#34d399;font-family:monospace;word-break:break-all;" id="activeTsKeyDisplay">-</strong></div>
+                  <div style="font-size:0.76rem;color:var(--muted);margin-top:3px;">সোর্স: <span id="activeTsKeySource">-</span></div>
+                </div>
+                <div class="fg">
+                  <label>Tailscale API Key (tskey-api-...)</label>
+                  <div class="row" style="gap:6px;">
+                    <input type="password" id="cfgTailscaleApiKey" placeholder="নতুন Tailscale API Key দিন" style="flex:1;" />
+                    <button type="button" class="btn btn-xs btn-ghost" onclick="toggleTsKeyVisibility()">Show/Hide</button>
+                  </div>
+                </div>
+                <div class="fg">
+                  <label>Tailnet Name (ডিফল্ট: -)</label>
+                  <input type="text" id="cfgTailnetName" placeholder="- অথবা your-tailnet.ts.net" />
+                </div>
+                <button class="btn btn-success btn-sm" onclick="saveTailscaleKeyConfig()">Tailscale Key Save করুন</button>
+              </div>
+
+              <div style="border-top: 1px solid var(--border); padding-top: 16px; margin-bottom: 16px;">
+                <div class="row-between" style="margin-bottom: 10px;">
+                  <h4 style="font-size: 0.98rem; color: #a5b4fc;">🔑 Tailscale Auth Keys & API Access Tokens</h4>
+                  <button class="btn btn-xs btn-ghost" onclick="loadTailscaleKeysList(); loadImportedAuthKeys();">🔄 Keys লোড</button>
+                </div>
+
+                <div class="card" style="padding:12px;margin-bottom:12px;background:#060a13;">
+                  <div style="font-size:0.86rem;font-weight:700;color:#34d399;margin-bottom:8px;">➕ ম্যানুয়াল Auth Key অ্যাড / পেস্ট করুন (tskey-auth-...)</div>
+                  <div class="fg" style="margin-bottom:8px;">
+                    <label>Auth Key (tskey-auth-...)</label>
+                    <input type="text" id="manualAuthKeyValue" placeholder="tskey-auth-..." />
+                  </div>
+                  <div class="fg" style="margin-bottom:8px;">
+                    <label>Key নাম / নোট</label>
+                    <input type="text" id="manualAuthKeyLabel" placeholder="যেমন: Mobile Exit Key" />
+                  </div>
+                  <button class="btn btn-success btn-xs" onclick="addManualAuthKey()">Auth Key অ্যাড করুন</button>
+                  <div id="importedAuthKeysBox" style="margin-top:8px;"></div>
+                </div>
+                <div class="fg">
+                  <label>নতুন Key Description</label>
+                  <input type="text" id="newTsKeyDesc" placeholder="যেমন: Home Exit Key / Client Key" />
+                </div>
+                <div class="grid-2" style="gap: 8px; margin-bottom: 0;">
+                  <div class="fg">
+                    <label>মেয়াদ (সেকেন্ড, যেমন: 86400 = ১ দিন)</label>
+                    <input type="number" id="newTsKeyExpiry" value="86400" min="60" />
+                  </div>
+                  <div class="fg">
+                    <label>Tags (কমা দিয়ে)</label>
+                    <input type="text" id="newTsKeyTags" value="tag:customer" />
+                  </div>
+                </div>
+                <div class="row" style="gap: 14px; margin-bottom: 10px; font-size: 0.82rem;">
+                  <label class="row" style="cursor:pointer;color:var(--text);margin:0;">
+                    <input type="checkbox" id="newTsKeyReusable" style="width:auto;" />
+                    <span>Reusable</span>
+                  </label>
+                  <label class="row" style="cursor:pointer;color:var(--text);margin:0;">
+                    <input type="checkbox" id="newTsKeyEphemeral" style="width:auto;" />
+                    <span>Ephemeral</span>
+                  </label>
+                  <label class="row" style="cursor:pointer;color:var(--text);margin:0;">
+                    <input type="checkbox" id="newTsKeyPreauth" checked style="width:auto;" />
+                    <span>Preauthorized</span>
+                  </label>
+                </div>
+                <button class="btn btn-indigo btn-sm" onclick="createTailscaleAuthKeyAdmin()">+ নতুন Tailscale Auth Key তৈরি করুন</button>
+                <div id="createdTsKeyBox" style="margin-top: 10px;"></div>
+                <div id="tsKeysListBox" style="margin-top: 10px;"></div>
+              </div>
+
+              <div class="fg" style="margin-bottom: 10px;">
+                <label>Backend Server URL (Netlify-এ অটোমেটিক বর্তমান সাইট ব্যবহার হবে)</label>
+                <input type="url" id="backendUrl" value="http://localhost:3000" />
+              </div>
+              <button class="btn btn-ghost btn-sm" id="modeBtn" onclick="toggleMode()">Demo Mode-এ সুইচ করুন</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- USER PAYMENT MODAL -->
+  <div id="payModal" class="modal-mask">
+    <div class="modal-card">
+      <h3>UPI পেমেন্ট কনফার্ম করুন</h3>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;" id="payModalPlanText"></p>
+      <div class="qr-box">
+        <div>
+          <div style="font-size:0.92rem;">UPI QR</div>
+          <div style="font-size:0.75rem;color:#2563eb;margin-top:4px;" id="payModalUpiText">homenet@upi</div>
+        </div>
+      </div>
+      <div class="fg" style="text-align: left;">
+        <label>UTR / Transaction ID (ঐচ্ছিক)</label>
+        <input type="text" id="payUtrInput" placeholder="যেমন: 432910482910" />
+      </div>
+      <div class="row" style="justify-content: center;">
+        <button class="btn btn-success" onclick="confirmPurchase()">পেমেন্ট সম্পন্ন হয়েছে</button>
+        <button class="btn btn-ghost" onclick="closePayModal()">বাতিল</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- FULL TAILSCALE DEVICE CONTROL MODAL -->
+  <div id="devControlModal" class="modal-mask">
+    <div class="modal-card left" style="max-width: 520px;">
+      <div class="row-between" style="margin-bottom: 12px;">
+        <h3 id="dcModalTitle">⚙️ Tailscale Device Full Control</h3>
+        <button class="btn btn-xs btn-ghost" onclick="closeDeviceControlModal()">✕</button>
+      </div>
+      <input type="hidden" id="dcDeviceId" value="" />
+      <div class="info-callout" id="dcDeviceMeta" style="margin-bottom: 14px;"></div>
+
+      <div class="fg">
+        <label>Custom Tags (কমা দিয়ে একাধিক ট্যাগ লিখুন, যেমন: tag:customer, tag:exit-node)</label>
+        <div class="row" style="gap: 8px;">
+          <input type="text" id="dcTagsInput" placeholder="tag:customer" style="flex: 1;" />
+          <button class="btn btn-xs btn-success" onclick="applyDeviceTagsModal()">Tags Save</button>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Subnet Routes (কমা দিয়ে CIDR দিন, যেমন: 192.168.1.0/24, 10.0.0.0/8)</label>
+        <div class="row" style="gap: 8px;">
+          <input type="text" id="dcRoutesInput" placeholder="192.168.1.0/24" style="flex: 1;" />
+          <button class="btn btn-xs btn-indigo" onclick="applyDeviceRoutesModal()">Routes Save</button>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Key Expiry & Quick Controls</label>
+        <div class="row" style="gap: 8px;">
+          <button class="btn btn-xs btn-success" onclick="applyKeyExpiryModal(true)">Disable Expiry (Never Expire)</button>
+          <button class="btn btn-xs btn-warning" onclick="applyKeyExpiryModal(false)">Enable Key Expiry</button>
+        </div>
+      </div>
+
+      <div class="row" style="justify-content: flex-end; margin-top: 16px;">
+        <button class="btn btn-sm btn-ghost" onclick="closeDeviceControlModal()">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN GRANT PLAN MODAL -->
+  <div id="grantModal" class="modal-mask">
+    <div class="modal-card">
+      <h3>🎁 ইউজারকে ম্যানুয়াল প্ল্যান ও Key দিন</h3>
+      <p style="color: var(--muted); font-size: 0.88rem; margin: 8px 0 16px;" id="grantUserLabel"></p>
+      <div class="fg" style="text-align: left;">
+        <label>কোন প্ল্যানটি দিতে চান?</label>
+        <select id="grantPlanSelect" class="pro-select" style="width: 100%; padding: 10px;"></select>
+      </div>
+      <div class="row" style="justify-content: center; margin-top: 16px;">
+        <button class="btn btn-indigo" onclick="confirmGrantPlan()">Key তৈরি ও ইস্যু করুন</button>
+        <button class="btn btn-ghost" onclick="closeGrantModal()">বাতিল</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isLiveMode = true;
+    let isAdminAuth = sessionStorage.getItem('hn_admin_v12') === 'true' || sessionStorage.getItem('hn_admin_v11') === 'true' || sessionStorage.getItem('hn_admin_v10') === 'true' || sessionStorage.getItem('hn_admin_v9') === 'true';
+    let currentUser = JSON.parse(sessionStorage.getItem('hn_user_v12') || sessionStorage.getItem('hn_user_v11') || sessionStorage.getItem('hn_user_v10') || sessionStorage.getItem('hn_user_v9') || 'null');
+
+    let siteConfig = {
+      brandName: 'HomeNet Fiber ISP',
+      tagline: 'ENTERPRISE REMOTE BROADBAND',
+      upiId: 'homenet@upi',
+      supportPhone: '+91 98765 43210',
+      noticeBanner: ''
+    };
+    let plansList = [];
+    let selectedPlan = null;
+
+    let adminUsers = [];
+    let adminDevices = [];
+    let adminAssignments = {};
+    let adminLogs = [];
+    let userDevices = [];
+
+    let grantTargetUserId = null;
+    let isSelectFocused = false;
+    let isPolling = false;
+    let settingsLoadedOnce = false;
+
+    function getBaseUrl() {
+      const el = document.getElementById('backendUrl');
+      const val = el ? el.value.trim() : '';
+      const isLocalPage = window.location && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+      if (!isLocalPage && window.location && window.location.origin) {
+        if (!val || val.includes('localhost') || val.includes('127.0.0.1')) {
+          return window.location.origin;
+        }
+      }
+      return val || (window.location && window.location.origin) || 'http://localhost:3000';
+    }
+
+    function toast(msg, type = 'info') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 3600);
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt);
+      toast('ক্লিপবোর্ডে কপি করা হয়েছে!', 'success');
+    }
+
+    function formatBytesKBMGB(bytes) {
+      const b = Math.max(0, Number(bytes) || 0);
+      if (b < 1024) {
+        return `${b} B`;
+      }
+      const kb = b / 1024;
+      if (kb < 1024) {
+        return `${kb.toFixed(1)} KB`;
+      }
+      const mb = kb / 1024;
+      if (mb < 1024) {
+        return `${mb.toFixed(2)} MB`;
+      }
+      const gb = mb / 1024;
+      return `${gb.toFixed(2)} GB`;
+    }
+
+    function formatRemaining(expiresAt) {
+      if (!expiresAt) return 'নেই';
+      const diff = expiresAt - Date.now();
+      if (diff <= 0) return '<span style="color:#fca5a5;">মেয়াদ শেষ</span>';
+      const hrs = Math.floor(diff / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      if (hrs >= 24) return `${Math.floor(hrs / 24)} দিন ${hrs % 24} ঘণ্টা`;
+      return `${hrs}ঘ ${mins}মি ${secs}সে`;
+    }
+
+    function formatLastSeen(iso) {
+      if (!iso) return '';
+      const sec = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+      if (sec < 60) return 'এইমাত্র';
+      if (sec < 3600) return `${Math.floor(sec / 60)} মি. আগে`;
+      if (sec < 86400) return `${Math.floor(sec / 3600)} ঘণ্টা আগে`;
+      return `${Math.floor(sec / 86400)} দিন আগে`;
+    }
+
+    function connPill(connected, lastSeen) {
+      if (connected) return `<span class="pill pill-conn"><span class="pulse"></span>Connected</span>`;
+      const ago = formatLastSeen(lastSeen);
+      return `<span class="pill pill-disc">🔴 Disconnected</span>${ago ? `<div style="font-size:0.72rem;color:var(--muted);margin-top:3px;">${ago}</div>` : ''}`;
+    }
+
+    function applyBranding(cfg) {
+      if (!cfg) return;
+      siteConfig = { ...siteConfig, ...cfg };
+      document.title = `${siteConfig.brandName} — Remote Broadband Portal`;
+      document.getElementById('navBrandName').textContent = siteConfig.brandName;
+      document.getElementById('navTagline').textContent = siteConfig.tagline;
+      document.getElementById('heroBrandSpan').textContent = siteConfig.brandName;
+      document.getElementById('uSupportPhoneText').textContent = siteConfig.supportPhone;
+
+      const words = siteConfig.brandName.trim().split(/\s+/);
+      const initials = words.length >= 2
+        ? (words[0][0] + words[1][0]).toUpperCase()
+        : siteConfig.brandName.slice(0, 2).toUpperCase();
+      document.getElementById('navLogoBadge').textContent = initials || 'HN';
+
+      const banner = document.getElementById('topNoticeBar');
+      if (siteConfig.noticeBanner && siteConfig.noticeBanner.trim()) {
+        banner.style.display = 'block';
+        banner.textContent = `📢 ${siteConfig.noticeBanner}`;
+      } else {
+        banner.style.display = 'none';
+      }
+
+      if (isAdminAuth && !settingsLoadedOnce) {
+        fillSettingsInputs();
+        settingsLoadedOnce = true;
+      }
+    }
+
+    function fillSettingsInputs() {
+      document.getElementById('cfgBrandName').value = siteConfig.brandName || '';
+      document.getElementById('cfgTagline').value = siteConfig.tagline || '';
+      document.getElementById('cfgUpiId').value = siteConfig.upiId || '';
+      document.getElementById('cfgSupportPhone').value = siteConfig.supportPhone || '';
+      document.getElementById('cfgNoticeBanner').value = siteConfig.noticeBanner || '';
+    }
+
+    function switchMain(tab) {
+      document.getElementById('tabUserBtn').classList.toggle('active', tab === 'user');
+      document.getElementById('tabAdminBtn').classList.toggle('active', tab === 'admin');
+      document.getElementById('userView').classList.toggle('active', tab === 'user');
+      document.getElementById('adminView').classList.toggle('active', tab === 'admin');
+      if (tab === 'user') renderUserShell();
+      else renderAdminShell();
+    }
+
+    function switchAuth(mode) {
+      document.getElementById('segLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('segReg').classList.toggle('active', mode === 'register');
+      document.getElementById('formLogin').style.display = mode === 'login' ? 'block' : 'none';
+      document.getElementById('formReg').style.display = mode === 'register' ? 'block' : 'none';
+    }
+
+    function switchUserPane(name, btn) {
+      document.querySelectorAll('#uDashArea .sub-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#uDashArea .sub-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`upane-${name}`).classList.add('active');
+    }
+
+    function switchAdminPane(name, btn) {
+      document.querySelectorAll('#aDashArea .sub-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#aDashArea .sub-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`apane-${name}`).classList.add('active');
+      if (name === 'plans') renderAdminPlansManager();
+      if (name === 'settings') { fillSettingsInputs(); loadTailscaleKeyConfig(); loadTailscaleKeysList(); loadImportedAuthKeys(); }
+    }
+
+    async function loadConfig() {
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/config`);
+        const data = await res.json();
+        if (data.success) {
+          plansList = data.plans || [];
+          applyBranding(data);
+          if (!selectedPlan || !plansList.find(p => p.id === selectedPlan.id)) {
+            selectedPlan = plansList[0] || null;
+          }
+          renderUserPlans();
+        }
+      } catch {}
+    }
+
+    function renderUserPlans() {
+      const box = document.getElementById('uPlansContainer');
+      if (!box) return;
+      if (!plansList || plansList.length === 0) {
+        box.innerHTML = `<div class="empty-state">কোনো প্ল্যান তৈরি করা হয়নি।</div>`;
+        return;
+      }
+      box.innerHTML = plansList.map(p => {
+        const isSel = selectedPlan && selectedPlan.id === p.id;
+        const bullets = (p.features || []).map(f => `<li>• ${f}</li>`).join('');
+        const quotaLabel = p.dataLimitType === 'unlimited'
+          ? '♾️ Unlimited GB'
+          : `📦 ${Number(p.dataLimitGB || 10)} GB Limit`;
+        return `
+          <div class="plan-card ${isSel ? 'selected' : ''} ${p.featured ? 'featured-plan' : ''}" onclick="selectPlan('${p.id}')">
+            ${p.featured ? `<span class="popular-tag">★ POPULAR</span>` : ''}
+            <div>
+              <div class="row" style="gap:6px;margin-bottom:8px;">
+                <div class="speed-badge" style="margin-bottom:0;">⚡ ${p.speed || '100 Mbps'}</div>
+                <span class="pill pill-data">${quotaLabel}</span>
+              </div>
+              <h4 style="font-size: 1.05rem;">${p.name}</h4>
+              <div class="plan-price">₹${p.price} <span>/ ${p.durationLabel}</span></div>
+              <ul class="plan-bullets">${bullets}</ul>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (selectedPlan) {
+        document.getElementById('uSelPlanBtnText').textContent = `${selectedPlan.name} - ₹${selectedPlan.price}`;
+      }
+    }
+
+    function selectPlan(id) {
+      selectedPlan = plansList.find(p => p.id === id) || plansList[0];
+      renderUserPlans();
+    }
+
+    async function userRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const password = document.getElementById('regPwd').value;
+
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, phone, password })
+        });
+        const data = await res.json();
+        if (!data.success) return toast(data.error, 'error');
+        currentUser = data.user;
+        sessionStorage.setItem('hn_user_v12', JSON.stringify(currentUser));
+        toast('রেজিস্ট্রেশন সফল হয়েছে!', 'success');
+        renderUserShell();
+      } catch {
+        toast('সার্ভার চালু নেই! start.bat রান করুন।', 'error');
+      }
+    }
+
+    async function userLogin() {
+      const identifier = document.getElementById('loginIdent').value.trim();
+      const password = document.getElementById('loginPwd').value;
+
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password })
+        });
+        const data = await res.json();
+        if (!data.success) return toast(data.error, 'error');
+        currentUser = data.user;
+        sessionStorage.setItem('hn_user_v12', JSON.stringify(currentUser));
+        toast('স্বাগতম, ' + currentUser.name, 'success');
+        renderUserShell();
+      } catch {
+        toast('সার্ভার চালু নেই! start.bat রান করুন।', 'error');
+      }
+    }
+
+    function userLogout() {
+      currentUser = null;
+      userDevices = [];
+      sessionStorage.removeItem('hn_user_v12');
+      sessionStorage.removeItem('hn_user_v11');
+      sessionStorage.removeItem('hn_user_v10');
+      sessionStorage.removeItem('hn_user_v9');
+      renderUserShell();
+    }
+
+    async function userChangePwd() {
+      const oldPass = document.getElementById('uOldPwd').value;
+      const newPass = document.getElementById('uNewPwd').value;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/user/change-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: currentUser.id, oldPass, newPass })
+        });
+        const data = await res.json();
+        if (!data.success) return toast(data.error, 'error');
+        document.getElementById('uOldPwd').value = '';
+        document.getElementById('uNewPwd').value = '';
+        toast(data.message, 'success');
+      } catch {
+        toast('সার্ভারের সাথে কানেক্ট করা যায়নি।', 'error');
+      }
+    }
+
+    async function verifyMyIP() {
+      try {
+        toast('আপনার বর্তমান Public IP চেক করা হচ্ছে...', 'info');
+        const res = await fetch('https://api.ipify.org?format=json');
+        const data = await res.json();
+        toast(`আপনার বর্তমান Public IP: ${data.ip}`, 'success');
+      } catch {
+        toast('IP চেক করা যায়নি।', 'error');
+      }
+    }
+
+    function openPayModal() {
+      if (!selectedPlan) return toast('একটি প্ল্যান সিলেক্ট করুন।', 'warn');
+      document.getElementById('payModalPlanText').textContent = `${selectedPlan.name} — ₹${selectedPlan.price} (${selectedPlan.durationLabel})`;
+      document.getElementById('payModalUpiText').textContent = siteConfig.upiId;
+      document.getElementById('payUtrInput').value = '';
+      document.getElementById('payModal').classList.add('show');
+    }
+
+    function closePayModal() {
+      document.getElementById('payModal').classList.remove('show');
+    }
+
+    async function confirmPurchase() {
+      const utr = document.getElementById('payUtrInput').value.trim();
+      closePayModal();
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/buy-plan`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            userId: currentUser.id,
+            planId: selectedPlan.id,
+            utr,
+            isDemo: !isLiveMode
+          })
+        });
+        const data = await res.json();
+        if (!data.success) return toast(data.error, 'error');
+        currentUser = data.user;
+        sessionStorage.setItem('hn_user_v12', JSON.stringify(currentUser));
+        renderUserData();
+        toast(data.renewed ? data.message : 'পেমেন্ট সফল! Single-Device Auth Key তৈরি হয়েছে।', 'success');
+      } catch {
+        toast('সার্ভারের সাথে কানেক্ট করা যায়নি।', 'error');
+      }
+    }
+
+    function renderUserShell() {
+      if (!currentUser) {
+        document.getElementById('uAuthArea').style.display = 'grid';
+        document.getElementById('uDashArea').style.display = 'none';
+        return;
+      }
+      document.getElementById('uAuthArea').style.display = 'none';
+      document.getElementById('uDashArea').style.display = 'block';
+      renderUserData();
+    }
+
+    function renderUserData() {
+      if (!currentUser) return;
+      document.getElementById('uNameTitle').textContent = `স্বাগতম, ${currentUser.name}`;
+      document.getElementById('uEmailText').textContent = currentUser.email;
+      document.getElementById('uPhoneText').textContent = currentUser.phone;
+      document.getElementById('uIdText').textContent = currentUser.id;
+      document.getElementById('uPlanChip').textContent = `প্ল্যান: ${currentUser.plan}`;
+
+      const userTotalBytes = (currentUser.usage && currentUser.usage.totalBytes)
+        || userDevices.reduce((acc, d) => acc + Number((d.usage && d.usage.totalBytes) || 0), 0);
+      const userQuotaText = currentUser.dataLimitType === 'unlimited'
+        ? 'Unlimited'
+        : (Number(currentUser.dataLimitGB) > 0 ? `${currentUser.dataLimitGB} GB` : 'নাই');
+      document.getElementById('uLiveUsageChip').textContent = `📊 ব্যবহৃত ডাটা: ${formatBytesKBMGB(userTotalBytes)} / ${userQuotaText}`;
+
+      const tChip = document.getElementById('uTimerChip');
+      if (currentUser.planExpiresAt) {
+        tChip.style.display = 'inline-flex';
+        tChip.innerHTML = `⏱️ বাকি সময়: ${formatRemaining(currentUser.planExpiresAt)}`;
+      } else {
+        tChip.style.display = 'none';
+      }
+
+      const keyPanel = document.getElementById('uKeyPanel');
+      if (currentUser.lockedDeviceId || currentUser.keyUsed) {
+        keyPanel.innerHTML = `
+          <div class="lock-box">
+            <strong>🔒 Key ব্যবহৃত ও ডিভাইসে লক করা হয়েছে</strong><br/>
+            এই Key-টি ইতিমধ্যে <strong>${currentUser.lockedDeviceName || 'আপনার ডিভাইস'}</strong> (${currentUser.lockedDeviceIp || ''})-এ লগইন হয়ে লক হয়ে গেছে। নিরাপত্তার জন্য Key-টি আর অন্য কোনো ফোনে কাজ করবে না।
+          </div>
+        `;
+      } else if (currentUser.authKey) {
+        keyPanel.innerHTML = `
+          <div class="key-box">${currentUser.authKey}</div>
+          <div class="row">
+            <button class="btn btn-sm btn-success" onclick="copyText('${currentUser.authKey}')">Key কপি করুন</button>
+            <span class="pill pill-wait">⏳ ১ম ডিভাইস লগইনের অপেক্ষায়</span>
+          </div>
+        `;
+      } else {
+        keyPanel.innerHTML = `<div class="empty-state">এখনো কোনো Auth Key নেওয়া হয়নি। <strong>প্ল্যান রিচার্জ</strong> ট্যাব থেকে প্ল্যান নিন।</div>`;
+      }
+
+      const devPanel = document.getElementById('uDevicePanel');
+      if (userDevices.length === 0) {
+        if (currentUser.awaitingDevice) {
+          devPanel.innerHTML = `
+            <div class="empty-state" style="border-color:rgba(245,158,11,0.45);color:#fcd34d;">
+              ⏳ <strong>ডিভাইস কানেকশনের জন্য অপেক্ষা করছে...</strong><br/>
+              <span style="font-size:0.8rem;color:var(--muted);">মোবাইলে Tailscale অ্যাপে Auth Key দিয়ে লগইন করলেই ১ সেকেন্ডের মধ্যে ডিভাইস ও IP অটো-লক হয়ে এখানে দেখাবে।</span>
+            </div>
+          `;
+        } else {
+          devPanel.innerHTML = `<div class="empty-state">কোনো ডিভাইস এখনো লক বা কানেক্ট করা নেই।</div>`;
+        }
+      } else {
+        devPanel.innerHTML = userDevices.map(d => {
+          const u = d.usage || { rxBytes: 0, txBytes: 0, totalBytes: 0 };
+          return `
+            <div class="dev-row-card" style="flex-direction: column; align-items: stretch;">
+              <div class="row-between">
+                <div>
+                  <div style="font-size:0.98rem;">📱 <strong>${d.hostname}</strong> <span class="pill pill-lock" style="margin-left:6px;">🔒 Locked</span></div>
+                  <div style="font-size:0.83rem;color:#60a5fa;margin-top:4px;">🌐 Tailscale IP: <strong>${d.ip}</strong></div>
+                  <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">
+                    সার্ভিস স্ট্যাটাস: ${d.blocked ? '<strong style="color:#fca5a5;">Deactive (বন্ধ)</strong>' : '<strong style="color:#34d399;">Active (চালু)</strong>'}
+                  </div>
+                </div>
+                <div>${connPill(d.connected, d.lastSeen)}</div>
+              </div>
+              <div class="usage-box">
+                <div class="row-between">
+                  <span style="font-size:0.8rem;color:#cbd5e1;font-weight:700;">📡 সার্ভার থেকে লাইভ ডাটা ব্যবহার:</span>
+                  <span class="usage-total">${formatBytesKBMGB(u.totalBytes)}</span>
+                </div>
+                <div class="usage-sub">
+                  <span>⬇️ Download: <strong>${formatBytesKBMGB(u.rxBytes)}</strong></span>
+                  <span>⬆️ Upload: <strong>${formatBytesKBMGB(u.txBytes)}</strong></span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const bBody = document.getElementById('uBillsBody');
+      const list = currentUser.purchases || [];
+      if (list.length === 0) {
+        bBody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">কোনো পেমেন্ট রেকর্ড নেই।</td></tr>`;
+      } else {
+        bBody.innerHTML = list.map(item => `
+          <tr>
+            <td>${item.time}</td>
+            <td><strong>${item.plan}</strong></td>
+            <td style="color:#34d399;font-weight:700;">₹${item.price}</td>
+            <td style="font-family:monospace;font-size:0.8rem;">${item.utr || '-'}</td>
+            <td style="color:var(--muted);">${item.note || '-'}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    async function adminLogin() {
+      const id = document.getElementById('aIdInput').value.trim();
+      const password = document.getElementById('aPwdInput').value;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, password })
+        });
+        const data = await res.json();
+        if (!data.success) return toast(data.error, 'error');
+        isAdminAuth = true;
+        sessionStorage.setItem('hn_admin_v12', 'true');
+        settingsLoadedOnce = false;
+        document.getElementById('aPwdInput').value = '';
+        toast('অ্যাডমিন প্যানেলে স্বাগতম!', 'success');
+        renderAdminShell();
+      } catch {
+        toast('সার্ভার চালু নেই! start.bat রান করুন।', 'error');
+      }
+    }
+
+    function adminLogout() {
+      isAdminAuth = false;
+      settingsLoadedOnce = false;
+      sessionStorage.removeItem('hn_admin_v12');
+      sessionStorage.removeItem('hn_admin_v11');
+      sessionStorage.removeItem('hn_admin_v10');
+      sessionStorage.removeItem('hn_admin_v9');
+      renderAdminShell();
+    }
+
+
+
+    function openDeviceControlModal(devId) {
+      const d = adminDevices.find(x => String(x.id) === String(devId));
+      if (!d) return toast('ডিভাইস পাওয়া যায়নি', 'error');
+      document.getElementById('dcDeviceId').value = String(d.id);
+      document.getElementById('dcModalTitle').textContent = `⚙️ ${d.hostname} — Full Control`;
+      document.getElementById('dcDeviceMeta').innerHTML = `
+        <div><strong>Hostname:</strong> ${d.hostname} • <strong>IP:</strong> ${d.ip}</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">
+          OS: ${d.os || 'Device'} • Key Expiry Disabled: <strong>${d.keyExpiryDisabled ? 'Yes (Never Expire)' : 'No'}</strong>
+        </div>
+      `;
+      document.getElementById('dcTagsInput').value = (d.tags || []).join(', ');
+      document.getElementById('dcRoutesInput').value = (d.enabledRoutes || []).join(', ');
+      document.getElementById('devControlModal').classList.add('show');
+    }
+
+    function closeDeviceControlModal() {
+      document.getElementById('devControlModal').classList.remove('show');
+    }
+
+    async function applyDeviceTagsModal() {
+      const devId = document.getElementById('dcDeviceId').value;
+      const tags = (document.getElementById('dcTagsInput').value || '').split(',').map(s => s.trim()).filter(Boolean);
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/devices/${devId}/tags`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tags })
+        });
+        const data = await res.json();
+        if (data.success) toast('ডিভাইস Tags আপডেট হয়েছে!', 'success');
+        else toast(data.error || 'Tags আপডেট ব্যর্থ', 'error');
+      } catch {}
+    }
+
+    async function applyDeviceRoutesModal() {
+      const devId = document.getElementById('dcDeviceId').value;
+      const routes = (document.getElementById('dcRoutesInput').value || '').split(',').map(s => s.trim()).filter(Boolean);
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/devices/${devId}/routes`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ routes })
+        });
+        const data = await res.json();
+        if (data.success) toast('Subnet Routes আপডেট হয়েছে!', 'success');
+        else toast(data.error || 'Routes আপডেট ব্যর্থ', 'error');
+      } catch {}
+    }
+
+    async function applyKeyExpiryModal(keyExpiryDisabled) {
+      const devId = document.getElementById('dcDeviceId').value;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/devices/${devId}/key-expiry`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ keyExpiryDisabled })
+        });
+        const data = await res.json();
+        if (data.success) toast(keyExpiryDisabled ? 'Key Expiry Disable হয়েছে!' : 'Key Expiry Enable হয়েছে!', 'success');
+        else toast(data.error || 'Key Expiry আপডেট ব্যর্থ', 'error');
+      } catch {}
+    }
+
+
+    async function addManualAuthKey() {
+      const authKey = (document.getElementById('manualAuthKeyValue').value || '').trim();
+      const label = (document.getElementById('manualAuthKeyLabel').value || '').trim();
+      if (!authKey) return toast('Auth Key (tskey-auth-...) লিখুন!', 'warn');
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/tailscale-auth-keys/import`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ authKey, label })
+        });
+        const data = await res.json();
+        if (!data.success) return toast(data.error || 'অ্যাড করা যায়নি', 'error');
+        document.getElementById('manualAuthKeyValue').value = '';
+        document.getElementById('manualAuthKeyLabel').value = '';
+        toast(data.message, 'success');
+        loadImportedAuthKeys();
+      } catch {}
+    }
+
+    async function loadImportedAuthKeys() {
+      const box = document.getElementById('importedAuthKeysBox');
+      if (!box) return;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/tailscale-auth-keys/imported`);
+        const data = await res.json();
+        if (!data.success) return;
+        const list = data.keys || [];
+        if (list.length === 0) {
+          box.innerHTML = `<div style="font-size:0.78rem;color:var(--muted);">কোনো ম্যানুয়াল Auth Key যোগ করা হয়নি।</div>`;
+          return;
+        }
+        const userOpts = adminUsers.map(u => `<option value="${u.id}">${u.name} (${u.phone})</option>`).join('');
+        box.innerHTML = list.map(k => `
+          <div class="dev-row-card" style="padding:8px 10px;margin-top:6px;">
+            <div style="max-width:100%;">
+              <strong style="font-size:0.84rem;">${k.label}</strong>
+              <div style="font-family:monospace;font-size:0.74rem;color:#34d399;word-break:break-all;">${k.key}</div>
+            </div>
+            <div class="row" style="gap:6px;margin-top:4px;">
+              <button class="btn btn-xs btn-ghost" onclick="copyText('${k.key}')">Copy</button>
+              ${adminUsers.length > 0 ? `
+                <select id="impAssignSel_${k.id}" class="pro-select" style="padding:4px 6px;font-size:0.74rem;">${userOpts}</select>
+                <button class="btn btn-xs btn-indigo" onclick="assignImportedAuthKey('${k.id}')">Assign</button>
+              ` : ''}
+              <button class="btn btn-xs btn-danger" onclick="deleteImportedAuthKey('${k.id}')">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      } catch {}
+    }
+
+    async function assignImportedAuthKey(keyId) {
+      const sel = document.getElementById(`impAssignSel_${keyId}`);
+      if (!sel) return;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/tailscale-auth-keys/${keyId}/assign`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: sel.value })
+        });
+        const data = await res.json();
+        if (data.success) toast(data.message, 'success');
+        else toast(data.error || 'Assign ব্যর্থ', 'error');
+      } catch {}
+    }
+
+    async function deleteImportedAuthKey(keyId) {
+      if (!confirm('এই Auth Key তালিকা থেকে মুছে ফেলতে চান?')) return;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/tailscale-auth-keys/imported/${keyId}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          toast('Auth Key মুছে ফেলা হয়েছে', 'warn');
+          loadImportedAuthKeys();
+        }
+      } catch {}
+    }
+
+    async function loadTailscaleKeysList() {
+      const box = document.getElementById('tsKeysListBox');
+      if (!box) return;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/tailscale-keys`);
+        const data = await res.json();
+        if (!data.success) {
+          box.innerHTML = `<div class="empty-state">${data.error || 'Keys লোড করা যায়নি'}</div>`;
+          return;
+        }
+        const keys = data.keys || [];
+        if (keys.length === 0) {
+          box.innerHTML = `<div class="empty-state">কোনো Tailscale Auth Key পাওয়া যায়নি।</div>`;
+          return;
+        }
+        box.innerHTML = keys.map(k => `
+          <div class="dev-row-card" style="padding:10px 12px;margin-top:6px;">
+            <div>
+              <strong style="font-size:0.86rem;">${k.description || k.id}</strong>
+              <div style="font-size:0.74rem;color:var(--muted);">ID: ${k.id} • ${k.revoked ? '<span style="color:#fca5a5;">Revoked</span>' : '<span style="color:#34d399;">Active</span>'}</div>
+            </div>
+            <button class="btn btn-xs btn-danger" onclick="deleteTailscaleKeyAdmin('${k.id}')">Delete</button>
+          </div>
+        `).join('');
+      } catch {}
+    }
+
+    async function createTailscaleAuthKeyAdmin() {
+      const description = (document.getElementById('newTsKeyDesc').value || 'Admin Custom Key').trim();
+      const expirySeconds = Number(document.getElementById('newTsKeyExpiry').value) || 86400;
+      const tags = (document.getElementById('newTsKeyTags').value || 'tag:customer').split(',').map(s => s.trim()).filter(Boolean);
+      const reusable = document.getElementById('newTsKeyReusable').checked;
+      const ephemeral = document.getElementById('newTsKeyEphemeral').checked;
+      const preauthorized = document.getElementById('newTsKeyPreauth').checked;
+
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/tailscale-keys`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ description, expirySeconds, tags, reusable, ephemeral, preauthorized })
+        });
+        const data = await res.json();
+        if (!data.success) return toast(data.error || 'Key তৈরি হয়নি', 'error');
+        const createdBox = document.getElementById('createdTsKeyBox');
+        if (createdBox && data.keyData && data.keyData.key) {
+          createdBox.innerHTML = `<div class="key-box" style="margin:0;">${data.keyData.key}</div><button class="btn btn-xs btn-success" style="margin-top:6px;" onclick="copyText('${data.keyData.key}')">Key কপি করুন</button>`;
+        }
+        toast('নতুন Tailscale Auth Key তৈরি হয়েছে!', 'success');
+        loadTailscaleKeysList();
+      } catch {}
+    }
+
+    async function deleteTailscaleKeyAdmin(keyId) {
+      if (!confirm('এই Tailscale Key ডিলিট/Revoke করতে চান?')) return;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/tailscale-keys/${keyId}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          toast('Key ডিলিট হয়েছে', 'warn');
+          loadTailscaleKeysList();
+        }
+      } catch {}
+    }
+
+    function toggleTsKeyVisibility() {
+      const inp = document.getElementById('cfgTailscaleApiKey');
+      if (!inp) return;
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    async function loadTailscaleKeyConfig() {
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/tailscale-config`);
+        const data = await res.json();
+        if (data.success) {
+          const keyInput = document.getElementById('cfgTailscaleApiKey');
+          const tnInput = document.getElementById('cfgTailnetName');
+          const pill = document.getElementById('tsKeyStatusPill');
+          const dispKey = document.getElementById('activeTsKeyDisplay');
+          const dispSrc = document.getElementById('activeTsKeySource');
+          const devTabKey = document.getElementById('devTabApiKeyText');
+          const devTabTn = document.getElementById('devTabTailnetText');
+
+          if (keyInput && data.tailscaleApiKey) keyInput.value = data.tailscaleApiKey;
+          if (tnInput && data.tailnetName) tnInput.value = data.tailnetName;
+          if (pill) {
+            pill.textContent = data.hasCustomKey
+              ? `✅ Admin Key (${data.maskedKey})`
+              : `⚙️ ${data.effectiveSource || 'Env'} (${data.maskedKey})`;
+          }
+          if (dispKey) dispKey.textContent = data.tailscaleApiKey || 'সেট করা নেই';
+          if (dispSrc) dispSrc.textContent = `${data.effectiveSource || 'Default'} • Tailnet: ${data.tailnetName || '-'}`;
+          if (devTabKey) devTabKey.textContent = data.maskedKey || 'সেট করা নেই';
+          if (devTabTn) devTabTn.textContent = data.tailnetName || '-';
+        }
+      } catch {}
+    }
+
+    async function forceAdminSyncNow() {
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/sync-now`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          toast(data.message, 'success');
+          pollLive();
+        } else {
+          toast(data.error || 'Sync ব্যর্থ হয়েছে', 'error');
+        }
+      } catch {
+        toast('সার্ভারের সাথে কানেক্ট করা যায়নি', 'error');
+      }
+    }
+
+    async function toggleExitNode(id, advertiseExitNode) {
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/devices/${id}/exit-node`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ advertiseExitNode })
+        });
+        const data = await res.json();
+        if (data.success) toast(advertiseExitNode ? 'Exit Node চালু হয়েছে!' : 'Exit Node বন্ধ হয়েছে!', 'success');
+        else toast(data.error || 'Exit Node আপডেট ব্যর্থ', 'error');
+      } catch {}
+    }
+
+    async function toggleAuthorizeDev(id, authorized) {
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/devices/${id}/authorize`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ authorized })
+        });
+        const data = await res.json();
+        if (data.success) toast(authorized ? 'ডিভাইস Authorize হয়েছে!' : 'ডিভাইস Deauthorize হয়েছে!', 'success');
+        else toast(data.error || 'Authorize আপডেট ব্যর্থ', 'error');
+      } catch {}
+    }
+
+    async function resetDeviceUsage(id) {
+      if (!confirm('এই ডিভাইসের ব্যবহৃত ডাটা কাউন্টার রিসেট করতে চান?')) return;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/devices/${id}/reset-usage`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) toast(data.message, 'success');
+      } catch {}
+    }
+
+    async function saveTailscaleKeyConfig() {
+      const tailscaleApiKey = (document.getElementById('cfgTailscaleApiKey').value || '').trim();
+      const tailnetName = (document.getElementById('cfgTailnetName').value || '').trim();
+      if (!tailscaleApiKey) {
+        return toast('নতুন Tailscale API Key লিখুন!', 'warn');
+      }
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/tailscale-key`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tailscaleApiKey, tailnetName })
+        });
+        const data = await res.json();
+        if (!data.success) return toast(data.error, 'error');
+        toast(data.message, 'success');
+        loadTailscaleKeyConfig();
+      } catch {
+        toast('Tailscale Key সেভ করা যায়নি।', 'error');
+      }
+    }
+
+    async function adminChangePwd() {
+      const oldPass = document.getElementById('aOldPwd').value;
+      const newPass = document.getElementById('aNewPwd').value;
+      const confirmPass = document.getElementById('aConfPwd').value;
+      if (newPass !== confirmPass) return toast('নতুন পাসওয়ার্ড দুটি মিলছে না!', 'error');
+
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/change-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ oldPass, newPass })
+        });
+        const data = await res.json();
+        if (!data.success) return toast(data.error, 'error');
+        document.getElementById('aOldPwd').value = '';
+        document.getElementById('aNewPwd').value = '';
+        document.getElementById('aConfPwd').value = '';
+        toast(data.message, 'success');
+      } catch {
+        toast('সার্ভারের সাথে কানেক্ট করা যায়নি।', 'error');
+      }
+    }
+
+    async function saveSettings() {
+      const brandName = document.getElementById('cfgBrandName').value.trim();
+      const tagline = document.getElementById('cfgTagline').value.trim();
+      const upiId = document.getElementById('cfgUpiId').value.trim();
+      const supportPhone = document.getElementById('cfgSupportPhone').value.trim();
+      const noticeBanner = document.getElementById('cfgNoticeBanner').value.trim();
+
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/business-settings`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ brandName, tagline, upiId, supportPhone, noticeBanner })
+        });
+        const data = await res.json();
+        if (data.success) {
+          applyBranding(data.config);
+          toast(data.message, 'success');
+        }
+      } catch {
+        toast('সেভ করা যায়নি।', 'error');
+      }
+    }
+
+    function toggleMode() {
+      isLiveMode = !isLiveMode;
+      const pill = document.getElementById('syncPill');
+      const btn = document.getElementById('modeBtn');
+      if (isLiveMode) {
+        pill.innerHTML = `<span class="pulse"></span>Live Sync: 1s`;
+        pill.classList.remove('demo');
+        btn.textContent = 'Demo Mode-এ সুইচ করুন';
+      } else {
+        pill.textContent = 'Demo Mode';
+        pill.classList.add('demo');
+        btn.textContent = 'Live Mode-এ ফিরুন';
+      }
+    }
+
+    function renderAdminShell() {
+      if (!isAdminAuth) {
+        document.getElementById('aAuthArea').style.display = 'block';
+        document.getElementById('aDashArea').style.display = 'none';
+        return;
+      }
+      document.getElementById('aAuthArea').style.display = 'none';
+      document.getElementById('aDashArea').style.display = 'block';
+      pollLive();
+    }
+
+    function renderAdminDevices() {
+      if (isSelectFocused) return;
+      const tbody = document.getElementById('aDevBody');
+      if (!tbody) return;
+      const q = (document.getElementById('searchDev').value || '').toLowerCase();
+
+      const filtered = adminDevices.filter(d => {
+        const uid = adminAssignments[String(d.id)];
+        const u = adminUsers.find(x => x.id === uid);
+        const hay = `${d.hostname} ${d.ip} ${u ? u.name + ' ' + u.phone : ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">কোনো ডিভাইস পাওয়া যায়নি।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(d => {
+        const devId = String(d.id);
+        const assignedUid = adminAssignments[devId] || '';
+        const owner = adminUsers.find(u => u.id === assignedUid);
+        const uStat = d.usage || { rxBytes: 0, txBytes: 0, totalBytes: 0 };
+
+        const opts = adminUsers.map(u =>
+          `<option value="${u.id}" ${u.id === assignedUid ? 'selected' : ''}>${u.name} (${u.phone})</option>`
+        ).join('');
+
+        const assignCell = `
+          <div>
+            <select class="pro-select"
+              onfocus="isSelectFocused=true"
+              onblur="isSelectFocused=false"
+              onchange="isSelectFocused=false; assignDevice('${devId}', this.value)">
+              <option value="">-- Unassigned --</option>
+              ${opts}
+            </select>
+            ${owner ? `<div style="font-size:0.76rem;color:#a5b4fc;margin-top:4px;">🔒 Locked to <strong>${owner.name}</strong></div>` : ''}
+          </div>
+        `;
+
+        const expCell = owner && owner.planExpiresAt
+          ? `<span style="font-size:0.8rem;color:#38bdf8;">${formatRemaining(owner.planExpiresAt)}</span>`
+          : `<span style="color:var(--muted);font-size:0.78rem;">-</span>`;
+
+        const statusBadge = d.isCustomer
+          ? (d.blocked ? `<span class="pill pill-disc">Deactive</span>` : `<span class="pill pill-conn">Active</span>`)
+          : `<span class="pill pill-lock">Host / Admin</span>`;
+        const exitBadge = d.isExitNode ? `<span class="pill pill-data">Exit Node ON</span>` : `<span class="pill pill-wait">Exit Node OFF</span>`;
+        const authBadge = d.authorized === false ? `<span class="pill pill-disc">Unapproved</span>` : `<span class="pill pill-conn">Authorized</span>`;
+
+        const opsCell = `
+          <div class="row" style="gap:5px;">
+            ${d.isCustomer
+              ? (d.blocked
+                  ? `<button class="btn btn-xs btn-success" onclick="toggleDevStatus('${devId}', true)">Active</button>`
+                  : `<button class="btn btn-xs btn-warning" onclick="toggleDevStatus('${devId}', false)">Deactive</button>`)
+              : ''}
+            <button class="btn btn-xs btn-indigo" onclick="toggleExitNode('${devId}', ${!d.isExitNode})">${d.isExitNode ? 'Exit Off' : 'Exit On'}</button>
+            <button class="btn btn-xs btn-ghost" onclick="toggleAuthorizeDev('${devId}', ${d.authorized === false})">${d.authorized === false ? 'Approve' : 'Deauth'}</button>
+            <button class="btn btn-xs btn-ghost" onclick="resetDeviceUsage('${devId}')">Reset MB</button>
+            <button class="btn btn-xs btn-indigo" onclick="openDeviceControlModal('${devId}')">⚙️ Full Control</button>
+          </div>
+          <div class="row" style="gap:4px;margin-top:5px;">${statusBadge} ${exitBadge} ${authBadge}</div>
+        `;
+
+        const usageCell = `
+          <div>
+            <strong style="color:#22d3ee;font-size:0.9rem;">${formatBytesKBMGB(uStat.totalBytes)}</strong>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">
+              ⬇️ ${formatBytesKBMGB(uStat.rxBytes)} • ⬆️ ${formatBytesKBMGB(uStat.txBytes)}
+            </div>
+          </div>
+        `;
+
+        return `
+          <tr>
+            <td><strong>📱 ${d.hostname}</strong><br/><span style="color:#60a5fa;font-size:0.8rem;">🌐 ${d.ip}</span></td>
+            <td>${connPill(d.connected, d.lastSeen)}</td>
+            <td>${usageCell}</td>
+            <td>${assignCell}</td>
+            <td>${expCell}</td>
+            <td>${opsCell}</td>
+            <td><button class="btn btn-sm btn-danger" onclick="revokeDev('${devId}', '${d.hostname}')">Revoke</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAdminUsers() {
+      const tbody = document.getElementById('aUsrBody');
+      if (!tbody) return;
+      const q = (document.getElementById('searchUsr').value || '').toLowerCase();
+      const filtered = adminUsers.filter(u =>
+        `${u.name} ${u.email} ${u.phone} ${u.id}`.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">কোনো রেজিস্টার্ড ইউজার নেই।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(u => {
+        const dev = u.lockedDeviceId ? adminDevices.find(d => String(d.id) === String(u.lockedDeviceId)) : null;
+        const devCell = dev
+          ? `<div>📱 <strong>${dev.hostname}</strong> <span class="pill pill-lock">🔒 Locked</span><br/><span style="color:#60a5fa;font-size:0.78rem;">IP: ${dev.ip}</span></div>`
+          : (u.awaitingDevice ? `<span class="pill pill-wait">⏳ Key লগইনের অপেক্ষায়</span>` : `<span style="color:var(--muted);font-size:0.8rem;">লক করা নেই</span>`);
+
+        const liveCell = dev
+          ? connPill(dev.connected, dev.lastSeen)
+          : `<span style="color:var(--muted);font-size:0.8rem;">Not Connected</span>`;
+
+        const uBytes = (u.usage && u.usage.totalBytes) || (dev && dev.usage && dev.usage.totalBytes) || 0;
+        const usageCell = `<strong style="color:#22d3ee;">${formatBytesKBMGB(uBytes)}</strong>`;
+
+        return `
+          <tr>
+            <td><strong>${u.name}</strong><br/><span style="color:var(--muted);font-size:0.75rem;">${u.id}</span></td>
+            <td>${u.email}<br/><strong style="color:#e2e8f0;">${u.phone}</strong></td>
+            <td>${devCell}</td>
+            <td>${liveCell}</td>
+            <td>${usageCell}</td>
+            <td>
+              <div>${u.plan} (<span style="color:#34d399;">₹${u.price || 0}</span>)</div>
+              <div style="font-size:0.76rem;color:#38bdf8;">মেয়াদ: ${formatRemaining(u.planExpiresAt)}</div>
+            </td>
+            <td>
+              <div class="row" style="gap:6px;">
+                <button class="btn btn-xs btn-indigo" onclick="openGrantModal('${u.id}', '${u.name}')">🎁 Key দিন</button>
+                ${u.lockedDeviceId ? `<button class="btn btn-xs btn-warning" onclick="resetLock('${u.id}')">🔓 লক খুলুন</button>` : ''}
+                <button class="btn btn-xs btn-danger" onclick="deleteUser('${u.id}', '${u.name}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openGrantModal(userId, userName) {
+      grantTargetUserId = userId;
+      document.getElementById('grantUserLabel').textContent = `ইউজার: ${userName} (${userId})`;
+      const sel = document.getElementById('grantPlanSelect');
+      sel.innerHTML = plansList.map(p => `<option value="${p.id}">${p.name} — ₹${p.price} (${p.durationLabel})</option>`).join('');
+      document.getElementById('grantModal').classList.add('show');
+    }
+
+    function closeGrantModal() {
+      grantTargetUserId = null;
+      document.getElementById('grantModal').classList.remove('show');
+    }
+
+    async function confirmGrantPlan() {
+      if (!grantTargetUserId) return;
+      const planId = document.getElementById('grantPlanSelect').value;
+      const uid = grantTargetUserId;
+      closeGrantModal();
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/grant-plan`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: uid, planId })
+        });
+        const data = await res.json();
+        if (data.success) toast(data.message, 'success');
+        else toast(data.error, 'error');
+      } catch {}
+    }
+
+    function togglePlanGbInput() {
+      const t = document.getElementById('planLimitTypeInput').value;
+      const wrap = document.getElementById('planGbFieldWrap');
+      if (wrap) wrap.style.display = t === 'unlimited' ? 'none' : 'block';
+    }
+
+    function resetPlanForm() {
+      document.getElementById('editPlanId').value = '';
+      document.getElementById('planFormTitle').textContent = '➕ নতুন কাস্টম প্ল্যান তৈরি করুন';
+      document.getElementById('planNameInput').value = '';
+      document.getElementById('planPriceInput').value = '';
+      document.getElementById('planSpeedInput').value = '200 Mbps';
+      document.getElementById('planLimitTypeInput').value = 'gb';
+      document.getElementById('planGbInput').value = '10';
+      togglePlanGbInput();
+      document.getElementById('planDurValInput').value = '3';
+      document.getElementById('planDurUnitInput').value = 'days';
+      document.getElementById('planFeaturesInput').value = '10 GB হাই-স্পিড ডাটা লিমিট\n১টি ডিভাইসে অটো-লক\nতাৎক্ষণিক Single-Device Key';
+      document.getElementById('planFeaturedInput').checked = false;
+      document.getElementById('savePlanBtn').textContent = 'নতুন প্ল্যান Save করুন';
+    }
+
+    function editPlanById(id) {
+      const p = plansList.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('editPlanId').value = p.id;
+      document.getElementById('planFormTitle').textContent = `✏️ প্ল্যান এডিট: ${p.name}`;
+      document.getElementById('planNameInput').value = p.name;
+      document.getElementById('planPriceInput').value = p.price;
+      document.getElementById('planSpeedInput').value = p.speed || '100 Mbps';
+      const lType = p.dataLimitType === 'unlimited' ? 'unlimited' : 'gb';
+      document.getElementById('planLimitTypeInput').value = lType;
+      document.getElementById('planGbInput').value = Number(p.dataLimitGB) || 10;
+      togglePlanGbInput();
+      document.getElementById('planDurValInput').value = p.durationValue || 1;
+      document.getElementById('planDurUnitInput').value = p.durationUnit || 'days';
+      document.getElementById('planFeaturesInput').value = (p.features || []).join('\n');
+      document.getElementById('planFeaturedInput').checked = Boolean(p.featured);
+      document.getElementById('savePlanBtn').textContent = 'পরিবর্তন Save করুন';
+    }
+
+    async function submitPlanForm() {
+      const id = document.getElementById('editPlanId').value.trim();
+      const name = document.getElementById('planNameInput').value.trim();
+      const price = Number(document.getElementById('planPriceInput').value) || 0;
+      const speed = document.getElementById('planSpeedInput').value.trim() || '100 Mbps';
+      const dataLimitType = document.getElementById('planLimitTypeInput').value;
+      const dataLimitGB = dataLimitType === 'unlimited' ? 0 : Math.max(0.1, Number(document.getElementById('planGbInput').value) || 10);
+      const durationValue = Number(document.getElementById('planDurValInput').value) || 1;
+      const durationUnit = document.getElementById('planDurUnitInput').value;
+      const features = document.getElementById('planFeaturesInput').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const featured = document.getElementById('planFeaturedInput').checked;
+
+      if (!name) return toast('প্ল্যানের নাম লিখুন!', 'warn');
+
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/plans/save`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, name, price, speed, dataLimitType, dataLimitGB, durationValue, durationUnit, features, featured })
+        });
+        const data = await res.json();
+        if (!data.success) return toast(data.error, 'error');
+        plansList = data.plans || [];
+        renderUserPlans();
+        renderAdminPlansManager();
+    
+    (function initBackendOrigin() {
+      const inp = document.getElementById('backendUrl');
+      if (inp && window.location && window.location.origin && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1')) {
+        inp.value = window.location.origin;
+      }
+    })();
+
+    resetPlanForm();
+        toast(data.message, 'success');
+      } catch {
+        toast('প্ল্যান সেভ করা যায়নি।', 'error');
+      }
+    }
+
+    async function deletePlanById(id, name) {
+      if (!confirm(`"${name}" প্ল্যানটি ডিলিট করতে চান?`)) return;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/plans/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!data.success) return toast(data.error, 'error');
+        plansList = data.plans || [];
+        if (selectedPlan && selectedPlan.id === id) selectedPlan = plansList[0] || null;
+        renderUserPlans();
+        renderAdminPlansManager();
+        toast('প্ল্যান ডিলিট হয়েছে।', 'warn');
+      } catch {}
+    }
+
+    function renderAdminPlansManager() {
+      const box = document.getElementById('aPlansListBox');
+      if (!box) return;
+      if (plansList.length === 0) {
+        box.innerHTML = `<div class="empty-state">কোনো প্ল্যান নেই।</div>`;
+        return;
+      }
+      box.innerHTML = plansList.map(p => `
+        <div class="dev-row-card" style="margin-bottom: 10px;">
+          <div>
+            <div style="font-size: 0.98rem;">
+              <strong>${p.name}</strong>
+              ${p.featured ? `<span class="pill pill-conn" style="margin-left:6px;">★ Popular</span>` : ''}
+            </div>
+            <div style="font-size: 0.84rem; color: #38bdf8; margin-top: 3px;">
+              ₹${p.price} / ${p.durationLabel} • ⚡ ${p.speed || '100 Mbps'} • ${p.dataLimitType === 'unlimited' ? '♾️ Unlimited GB' : `📦 ${Number(p.dataLimitGB || 10)} GB`}
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn-xs btn-indigo" onclick="editPlanById('${p.id}')">✏️ Edit</button>
+            <button class="btn btn-xs btn-danger" onclick="deletePlanById('${p.id}', '${p.name}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminLogs() {
+      const box = document.getElementById('aLogsBox');
+      if (!box) return;
+      if (adminLogs.length === 0) {
+        box.innerHTML = `<div class="empty-state">এখনো কোনো অ্যাক্টিভিটি লগ নেই।</div>`;
+        return;
+      }
+      box.innerHTML = adminLogs.map(l => `
+        <div class="log-row">
+          <span>${l.text}</span>
+          <span style="color:var(--muted);font-size:0.76rem;white-space:nowrap;">${l.time}</span>
+        </div>
+      `).join('');
+    }
+
+    async function clearLogs() {
+      await fetch(`${getBaseUrl()}/api/admin/logs`, { method: 'DELETE' });
+      adminLogs = [];
+      renderAdminLogs();
+      toast('লগ মুছে ফেলা হয়েছে।', 'info');
+    }
+
+    async function assignDevice(deviceId, userId) {
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/assign-device`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ deviceId, userId })
+        });
+        const data = await res.json();
+        if (data.success) toast(data.message, 'success');
+        else toast(data.error, 'error');
+      } catch {}
+    }
+
+    async function toggleDevStatus(id, active) {
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/devices/${id}/status`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ active })
+        });
+        const data = await res.json();
+        if (data.success) toast(active ? 'ডিভাইস Active করা হয়েছে!' : 'ডিভাইস Deactive করা হয়েছে!', 'success');
+        else toast(data.error, 'error');
+      } catch {}
+    }
+
+    async function revokeDev(id, name) {
+      if (!confirm(`"${name}" ডিভাইসটিকে স্থায়ীভাবে Revoke (Delete) করতে চান?`)) return;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/devices/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) toast('ডিভাইস স্থায়ীভাবে রিমুভ হয়েছে!', 'warn');
+        else toast(data.error, 'error');
+      } catch {}
+    }
+
+    async function resetLock(userId) {
+      if (!confirm('এই ইউজারের ডিভাইস লক খুলতে চান?')) return;
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/admin/reset-lock/${userId}`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) toast(data.message, 'success');
+      } catch {}
+    }
+
+    async function deleteUser(id, name) {
+      if (!confirm(`"${name}" ইউজারকে ডিলিট করতে চান?`)) return;
+      await fetch(`${getBaseUrl()}/api/admin/users/${id}`, { method: 'DELETE' });
+      toast('ইউজার ডিলিট হয়েছে।', 'warn');
+    }
+
+    function updateKPIs() {
+      const rev = adminUsers.reduce((s, u) => s + (Number(u.price) || 0), 0);
+      const custDevs = adminDevices.filter(d => d.isCustomer);
+      const conn = custDevs.filter(d => d.connected).length;
+      const disc = custDevs.length - conn;
+      const locked = adminUsers.filter(u => Boolean(u.lockedDeviceId)).length;
+      const totalBytes = adminDevices.reduce((s, d) => s + Number((d.usage && d.usage.totalBytes) || 0), 0);
+
+      document.getElementById('kpiTotalUsers').textContent = adminUsers.length;
+      document.getElementById('kpiOnline').textContent = conn;
+      document.getElementById('kpiOffline').textContent = disc;
+      document.getElementById('kpiLockedDevs').textContent = locked;
+      document.getElementById('kpiTotalData').textContent = formatBytesKBMGB(totalBytes);
+      document.getElementById('kpiTotalRev').textContent = `₹${rev}`;
+    }
+
+    async function pollLive() {
+      if (isPolling) return;
+      isPolling = true;
+      try {
+        if (currentUser) {
+          const res = await fetch(`${getBaseUrl()}/api/user/${currentUser.id}/live`);
+          const data = await res.json();
+          if (data.success) {
+            currentUser = data.user;
+            userDevices = data.devices || [];
+            if (data.config) {
+              plansList = data.config.plans || plansList;
+              applyBranding(data.config);
+              renderUserPlans();
+            }
+            sessionStorage.setItem('hn_user_v12', JSON.stringify(currentUser));
+            renderUserData();
+          }
+        }
+
+        if (isAdminAuth) {
+          const res = await fetch(`${getBaseUrl()}/api/admin/live-state`);
+          const data = await res.json();
+          if (data.success) {
+            adminUsers = data.users || [];
+            adminDevices = data.devices || [];
+            adminAssignments = data.assignments || {};
+            adminLogs = data.logs || [];
+            if (data.plans) {
+              plansList = data.plans;
+              renderUserPlans();
+            }
+            if (data.config) applyBranding(data.config);
+            loadTailscaleKeyConfig();
+            updateKPIs();
+            renderAdminDevices();
+            renderAdminUsers();
+            renderAdminLogs();
+          }
+        }
+      } catch {} finally {
+        isPolling = false;
+      }
+    }
+
+    setInterval(pollLive, 1000);
+
+    resetPlanForm();
+    loadConfig();
+    renderUserShell();
+    if (isAdminAuth) renderAdminShell();
+  </script>
+</body>
+</html>
